@@ -40,6 +40,10 @@ There's a script that will do this for you: run
 
 to push hello and the libraries to /data/local/tmp
 
+You also need to push libc++_shared.so (I forgot to include it in the script :( )
+
+`adb push $ANDROID_NDK_HOME/sources/cxx-stl/llvm-libc++/libs/armeabi-v7a/libc++_shared.so /data/local/tmp`
+
 Run the executable, passing LD_LIBRARY_PATH to where the executable and libraries are saved
 
 `adb shell LD_LIBRARY_PATH=/data/local/tmp /data/local/tmp/hello`
