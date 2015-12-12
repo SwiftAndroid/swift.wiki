@@ -1,3 +1,3 @@
 Welcome to the SwiftAndroid wiki!
 
-[Getting started]()
+[Getting started](https://github.com/SwiftAndroid/swift/wiki/Getting-started)
