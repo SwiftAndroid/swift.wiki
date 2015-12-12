@@ -43,3 +43,7 @@ to push hello and the libraries to /data/local/tmp
 Run the executable, passing LD_LIBRARY_PATH to where the executable and libraries are saved
 
 `adb shell LD_LIBRARY_PATH=/data/local/tmp /data/local/tmp/hello`
+
+### Issues, problems?
+
+Please report any issues to the [issue tracker](https://github.com/SwiftAndroid/swift/issues)
