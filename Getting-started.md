@@ -1,3 +1,7 @@
+### Known issues
+
+Protocol conformance tables are not correctly loaded from the main executable, causing any program containing an enum to immediately segfault. Will be fixed in the next release. (Issue 5 on the issue tracker)
+
 ### Install required software
 
 You need Ubuntu 15.10 64-bit to run the prebuilt version. (Other versions of Linux are not supported at this time)
