@@ -1,14 +1,10 @@
 ### Known issues
 
-Protocol conformance tables are not correctly loaded from the main executable, causing any program containing an enum to immediately segfault. Will be fixed in the next release. (Issue 5 on the issue tracker)
+Random number generation is not implemented yet.
 
 ### Install required software
 
 You need Ubuntu 15.10 64-bit to run the prebuilt version. (Other versions of Linux are not supported at this time)
-
-Install Clang and libbsd:
-
-`sudo apt-get install clang libbsd0`
 
 If you don't have Android SDK's ADB, `sudo apt-get install android-tools-adb`
 
@@ -18,9 +14,6 @@ Install [Android NDK](http://developer.android.com/ndk/downloads/index.html) - v
 
 run
 `export ANDROID_NDK_HOME=/path/to/ndk`
-
-run
-`sudo ln -s $ANDROID_NDK_HOME/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld.bfd /usr/bin/armv7-none-linux-androideabi-ld`
 
 ### Install and run SwiftAndroid
 
@@ -43,10 +36,6 @@ There's a script that will do this for you: run
 `swiftandroid/bin/swift-android-push hello`
 
 to push hello and the libraries to /data/local/tmp
-
-You also need to push libc++_shared.so (I forgot to include it in the script :( )
-
-`adb push $ANDROID_NDK_HOME/sources/cxx-stl/llvm-libc++/libs/armeabi-v7a/libc++_shared.so /data/local/tmp`
 
 Run the executable, passing LD_LIBRARY_PATH to where the executable and libraries are saved
 
