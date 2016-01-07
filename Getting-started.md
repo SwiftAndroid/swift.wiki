@@ -1,7 +1,3 @@
-### Known issues
-
-Random number generation is not implemented yet.
-
 ### Install required software
 
 You need Ubuntu 15.10 64-bit to run the prebuilt version. (Other versions of Linux are not supported at this time)
@@ -40,6 +36,59 @@ to push hello and the libraries to /data/local/tmp
 Run the executable, passing LD_LIBRARY_PATH to where the executable and libraries are saved
 
 `adb shell LD_LIBRARY_PATH=/data/local/tmp /data/local/tmp/hello`
+
+### Extra setup
+
+Add swift to the PATH:
+
+`export PATH=$PATH:/path/to/swiftandroid/bin`
+
+Fix include paths in Bionic module:
+
+`swift androidfix`
+
+
+### Building APKs
+
+#### Install Android SDK
+
+follow instructions on Google site. Basically
+
+```
+sudo dpkg --add-architecture i386
+sudo apt-get update
+sudo apt-get install libncurses5:i386 libstdc++6:i386 zlib1g:i386
+sudo apt-get install openjdk-7-jdk`
+```
+
+Then download and install the Android SDK from http://developer.android.com/sdk/installing/index.html?pkg=tools
+
+After installing, export the location of the Android SDK:
+
+`export ANDROID_HOME=/path/to/android-sdk-linux`
+
+#### Install Gradle plugin
+
+see the README of the [gradle plugin](https://github.com/SwiftAndroid/swift-android-gradle).
+Basically,
+
+```
+git clone https://github.com/SwiftAndroid/swift-android-gradle.git
+cd swift-android-gradle
+./gradlew install
+```
+
+#### Make sure you have Clang installed
+
+`sudo apt-get install clang`
+
+#### Try building the sample APK:
+
+```
+git clone https://github.com/SwiftAndroid/swift-android-samples.git`
+cd swift-android-samples/swifthello
+./gradlew installDebug
+```
 
 ### Issues, problems?
 
