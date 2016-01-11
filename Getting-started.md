@@ -93,3 +93,14 @@ cd swift-android-samples/swifthello
 ### Issues, problems?
 
 Please report any issues to the [issue tracker](https://github.com/SwiftAndroid/swift/issues)
+
+### Building
+
+You must have all the build prerequisites for Swift installed.
+
+1. On an Ubuntu 15.10 machine, `git checkout` the project in the same directory as your Swift repository. It needs to be in the same position relative to `swift-llvm`, `swift-clang`, etc. You may use [the original fork](https://github.com/SwiftAndroid/swift) or [this pull request](https://github.com/SwiftAndroid/swift/pull/11), which merges in the latest apple/swift.
+2. Clone [libiconv-libicu-android](https://github.com/SwiftAndroid/libiconv-libicu-android) and run the `build.sh` script.
+3. Clone [this pull request](https://github.com/SwiftAndroid/swift-android-extras/pull/1) on [swift-android-extras](https://github.com/SwiftAndroid/swift-android-extras) and run the `copyicu.sh` script.
+4. From within your Swift checkout, run `./utils/build-script -R -- --build-args="j8"` ([the original fork](https://github.com/SwiftAndroid/swift)) or just `./utils/build-script -R` ([this pull request](https://github.com/SwiftAndroid/swift/pull/11)).
+
+The icu-related steps are necessary because [Android doesn't ship with libicu, which is used by Swift](https://lists.swift.org/pipermail/swift-dev/Week-of-Mon-20151207/000171.html).
