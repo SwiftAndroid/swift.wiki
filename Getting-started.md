@@ -94,7 +94,7 @@ cd swift-android-samples/swifthello
 
 Please report any issues to the [issue tracker](https://github.com/SwiftAndroid/swift/issues)
 
-### Building
+### Building from Source
 
 You must have all the build prerequisites for Swift installed.
 
