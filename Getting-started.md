@@ -104,3 +104,39 @@ You must have all the build prerequisites for Swift installed.
 4. From within your Swift checkout, run `./utils/build-script -R`.
 
 The icu-related steps are necessary because [Android doesn't ship with libicu, which is used by Swift](https://lists.swift.org/pipermail/swift-dev/Week-of-Mon-20151207/000171.html).
+
+### Running the Swift test suite for Android
+
+After building using the steps above, you may run the tests like so:
+
+```sh
+$ export LLVM_SOURCE_DIR="/path/to/llvm"
+$ export SWIFT_BUILD_DIR="/path/to/build/dir/Ninja-ReleaseAssert/swift-linux-x86_64"
+$ $LLVM_SOURCE_DIR/utils/lit/lit.py $SWIFT_BUILD_DIR/test-android-armv7
+```
+
+Your Android device must be connected and available via `adb devices` in order to successfully run the tests.
+
+You may encounter the following error when running tests:
+
+```
+--
+Exit Code: 255
+
+Command Output (stderr):
+--
+/home/modocache/GitHub/apple/build/Ninja-ReleaseAssert/swift-linux-x86_64/bin/armv7-none-linux-androideabi-ld: 2: exec: arm-linux-androideabi-ld.bfd: not found
+clang-3.8: error: unable to execute command: No such file or directory
+clang-3.8: error: linker command failed due to signal (use -v to see invocation)
+<unknown>:0: error: link command failed with exit code 255 (use -v to see invocation)
+
+--
+```
+
+You should be able to work around this error by symlinking the `ld` from your Android NDK:
+
+```sh
+$ ln -s \
+    $ANDROID_NDK_HOME/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld.bfd \
+    $SWIFT_BUILD_DIR/bin/armv7-none-linux-androideabi-ld
+```
