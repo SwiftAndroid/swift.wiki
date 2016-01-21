@@ -90,10 +90,6 @@ cd swift-android-samples/swifthello
 ./gradlew installDebug
 ```
 
-### Issues, problems?
-
-Please report any issues to the [issue tracker](https://github.com/SwiftAndroid/swift/issues)
-
 ### Building from Source
 
 You must have all the build prerequisites for Swift installed.
@@ -140,3 +136,7 @@ $ ln -s \
     $ANDROID_NDK_HOME/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld.bfd \
     $SWIFT_BUILD_DIR/bin/armv7-none-linux-androideabi-ld
 ```
+
+### Issues, problems?
+
+Please report any issues to the [issue tracker](https://github.com/SwiftAndroid/swift/issues)
