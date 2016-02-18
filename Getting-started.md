@@ -133,8 +133,9 @@ You should be able to work around this error by symlinking the `ld` from your An
 
 ```sh
 $ ln -s \
-    $ANDROID_NDK_HOME/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld.bfd \
-    $SWIFT_BUILD_DIR/bin/armv7-none-linux-androideabi-ld
+    $ANDROID_NDK_HOME/toolchains/arm-linux-androideabi-4.8/prebuilt/linux-x86_64/bin/arm-linux-androideabi-ld.gold \
+    /usr/bin/armv7-none-linux-androideabi-ld.gold
+
 ```
 
 ### Issues, problems?
