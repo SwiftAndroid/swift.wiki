@@ -95,7 +95,7 @@ cd swift-android-samples/swifthello
 You must have all the build prerequisites for Swift installed.
 
 1. On an Ubuntu 15.10 machine, `git checkout` the SwiftAndroid fork in the same directory as your Swift repository. It needs to be in the same position relative to `swift-llvm`, `swift-clang`, etc.
-2. Clone [libiconv-libicu-android](https://github.com/SwiftAndroid/libiconv-libicu-android) and run the `build.sh` script.
+2. Clone [libiconv-libicu-android](https://github.com/SwiftAndroid/libiconv-libicu-android) and run the `build.sh` script. This step is necessary because [Android doesn't ship with libicu, which is used by Swift](https://lists.swift.org/pipermail/swift-dev/Week-of-Mon-20151207/000171.html).
 3. From within your Swift checkout, run:
 
 ```
@@ -112,8 +112,6 @@ $ utils/build-script \
   --android-icu-i18n-include /home/modocache/GitHub/apple/libiconv-libicu-android/armeabi-v7a/icu/source/i18n/ \ # Path to include files for libicu i18n module.
   --android-deploy-device-path /data/local/tmp # Temporary directory on your Android device where tests are run.
 ```
-
-The icu-related steps are necessary because [Android doesn't ship with libicu, which is used by Swift](https://lists.swift.org/pipermail/swift-dev/Week-of-Mon-20151207/000171.html).
 
 Your Android device must be connected and available via `adb devices` in order to successfully run the tests.
 
