@@ -90,26 +90,30 @@ cd swift-android-samples/swifthello
 ./gradlew installDebug
 ```
 
-### Building from Source
+### Building and running the test suite from source
 
 You must have all the build prerequisites for Swift installed.
 
 1. On an Ubuntu 15.10 machine, `git checkout` the SwiftAndroid fork in the same directory as your Swift repository. It needs to be in the same position relative to `swift-llvm`, `swift-clang`, etc.
 2. Clone [libiconv-libicu-android](https://github.com/SwiftAndroid/libiconv-libicu-android) and run the `build.sh` script.
-3. Clone [swift-android-extras](https://github.com/SwiftAndroid/swift-android-extras) and run the `copyicu.sh` script.
-4. From within your Swift checkout, run `./utils/build-script -R`.
+3. From within your Swift checkout, run:
+
+```
+$ utils/build-script \
+  -R \ # Build in ReleaseAssert mode.
+  -T \ # Run all tests.
+  --skip-test-linux \ # Don't bother testing Linux.
+  --android \ # Build for Android.
+  --android-ndk=/home/modocache/android-ndk-r10e \ # Path to an Android NDK.
+  --android-ndk-version=21 \ # Android NDK version. Only 21+ is supported for now.
+  --android-icu-uc /home/modocache/GitHub/apple/libiconv-libicu-android/armeabi-v7a \ # Path to libicuuc.so.
+  --android-icu-uc-include /home/modocache/GitHub/apple/libiconv-libicu-android/armeabi-v7a/icu/source/common \ # Path to include files for libicu uc module.
+  --android-icu-i18n /home/modocache/GitHub/apple/libiconv-libicu-android/armeabi-v7a \ # Path to libicui18n.so.
+  --android-icu-i18n-include /home/modocache/GitHub/apple/libiconv-libicu-android/armeabi-v7a/icu/source/i18n/ \ # Path to include files for libicu i18n module.
+  --android-deploy-device-path /data/local/tmp # Temporary directory on your Android device where tests are run.
+```
 
 The icu-related steps are necessary because [Android doesn't ship with libicu, which is used by Swift](https://lists.swift.org/pipermail/swift-dev/Week-of-Mon-20151207/000171.html).
-
-### Running the Swift test suite for Android
-
-After building using the steps above, you may run the tests like so:
-
-```sh
-$ export LLVM_SOURCE_DIR="/path/to/llvm"
-$ export SWIFT_BUILD_DIR="/path/to/build/dir/Ninja-ReleaseAssert/swift-linux-x86_64"
-$ $LLVM_SOURCE_DIR/utils/lit/lit.py $SWIFT_BUILD_DIR/test-android-armv7
-```
 
 Your Android device must be connected and available via `adb devices` in order to successfully run the tests.
 
